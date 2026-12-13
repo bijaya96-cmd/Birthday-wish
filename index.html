@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Bhaii ❤️</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #16002b, #450b68, #8e247e);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    padding: 35px 22px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 0 40px rgba(255, 100, 200, 0.25);
+    z-index: 2;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.cake {
+    font-size: 75px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+h1 {
+    font-size: clamp(32px, 8vw, 52px);
+    margin: 18px 0;
+    background: linear-gradient(90deg, #ffb6d9, #fff, #ffda8b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { filter: drop-shadow(0 0 5px #ff80c0); }
+    to { filter: drop-shadow(0 0 18px #ff4fa3); }
+}
+
+.subtitle {
+    font-size: 20px;
+    color: #ffd4f0;
+    margin-bottom: 22px;
+}
+
+.message {
+    font-size: 17px;
+    line-height: 1.9;
+    color: #fff0fa;
+    margin: 20px 0;
+}
+
+.highlight {
+    color: #ffb6df;
+    font-weight: bold;
+}
+
+button {
+    margin-top: 20px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(90deg, #ff4fa3, #ff8c69);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(255,80,160,0.4);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+}
+
+.signature {
+    margin-top: 30px;
+    font-size: 20px;
+    color: #ffd2e9;
+    font-style: italic;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 25px;
+    animation: floatUp linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+#surprise {
+    display: none;
+    margin-top: 20px;
+    font-size: 19px;
+    color: #ffe0f1;
+    line-height: 1.8;
+    animation: appear 1s ease;
+}
+
+.footer {
+    font-size: 13px;
+    margin-top: 25px;
+    color: #eac5e7;
+}
+
+@media(max-width: 480px) {
+    .container {
+        padding: 28px 18px;
+    }
+
+    .message {
+        font-size: 15px;
+    }
+
+    .cake {
+        font-size: 65px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="cake">🎂</div>
+
+    <h1>Happy Birthday Bhaii ❤️</h1>
+
+    <div class="subtitle">
+        🎉 A Special Day for a Special Person 🎉
+    </div>
+
+    <div class="message">
+        Dear <span class="highlight">Bhaii</span>, ❤️
+        <br><br>
+        Wishing you a day filled with endless happiness,
+        unlimited laughter and beautiful memories.
+        <br><br>
+        May all your dreams come true and may every
+        new chapter of your life bring success,
+        happiness and countless reasons to smile.
+        <br><br>
+        Keep shining, keep smiling and always stay
+        the amazing person you are! ✨
+        <br><br>
+        <span class="highlight">
+            Lots of love and best wishes! ❤️
+        </span>
+    </div>
+
+    <button onclick="celebrate()">
+        🎁 Click for a Surprise!
+    </button>
+
+    <div id="surprise">
+        🎊 SURPRISE! 🎊
+        <br>
+        You deserve all the happiness in the world!
+        <br>
+        Happy Birthday Once Again! ❤️🥳
+    </div>
+
+    <div class="signature">
+        With Love,<br>
+        <strong>Chhotu ❤️</strong>
+    </div>
+
+    <div class="footer">
+        Made with ❤️ just for you!
+    </div>
+
+</div>
+
+<script>
+
+// Confetti celebration
+function celebrate() {
+    document.getElementById("surprise").style.display = "block";
+
+    var duration = 5 * 1000;
+    var end = Date.now() + duration;
+
+    (function frame() {
+        confetti({
+            particleCount: 5,
+            spread: 100,
+            origin: { y: 0.6 }
+        });
+
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+    })();
+
+    // Heart burst
+    for (let i = 0; i < 15; i++) {
+        createHeart();
+    }
+}
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+
+    const hearts = ["❤️", "💖", "💕", "💗", "💘"];
+    heart.innerHTML = hearts[
+        Math.floor(Math.random() * hearts.length)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration =
+        (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 9000);
+}
+
+// Continuous heart animation
+setInterval(createHeart, 450);
+
+// Initial celebration
+window.onload = function() {
+    setTimeout(() => {
+        confetti({
+            particleCount: 120,
+            spread: 100,
+            origin: { y: 0.6 }
+        });
+    }, 500);
+};
+
+</script>
+
+</body>
+</html>
